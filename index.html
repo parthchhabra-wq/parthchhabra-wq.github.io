@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--meta charset="UTF-8"-->
+    <!--meta name="viewport" content="width=device-width, initial-scale=1.0"-->
+    <title>Video/Photo Montage Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Video/Photo Montage Creator</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="fileInput">Select Images and Videos:</label>
+                <input type="file" id="fileInput" multiple accept="image/*,video/*" class="file-input">
+            </div>
+            
+            <div class="control-group">
+                <label for="musicInput">Select Background Music:</label>
+                <input type="file" id="musicInput" accept="audio/*" class="file-input">
+            </div>
+            
+            <div class="control-group">
+                <label>Timing Controls:</label>
+                <div class="timing-controls">
+                    <div class="timing-group">
+                        <label for="defaultTiming">Default Image Duration (seconds):</label>
+                        <input type="number" id="defaultTiming" value="3" min="0.1" step="0.1">
+                    </div>
+                    <div class="timing-group">
+                        <label for="customTiming">Custom Duration for Selected Items:</label>
+                        <input type="number" id="customTiming" min="0.1" step="0.1" placeholder="Enter duration">
+                    </div>
+                    <button class="button" onclick="applyCustomTiming()">Apply to Selected</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="file-grid" id="fileGrid">
+            <div class="status-message">Drag and drop files here or use the file input above</div>
+        </div>
+        
+        <div class="button-container">
+            <button class="button" onclick="selectAll()">Select All</button>
+            <button class="button" onclick="clearSelection()">Clear Selection</button>
+            <button class="button" onclick="clearAll()">Clear All Files</button>
+            <button class="button" onclick="startMontage()" id="startBtn" disabled>🎬 Start Montage</button>
+        </div>
+    </div>
+    
+    <div class="montage-display" id="montageDisplay">
+        <button class="close-montage" onclick="stopMontage()">×</button>
+        <img class="montage-content" id="montageImage">
+        <video class="montage-content" id="montageVideo"></video>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
