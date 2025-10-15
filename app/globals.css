@@ -83,3 +83,21 @@
     @apply font-bold text-4xl md:text-5xl text-center;
   }
 }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+#root,
+#__next {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
